@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Employment Forms | W-4, I-9, G-4</title>
+  <style>
+    :root {
+      --ink: #111;
+      --muted: #4c5560;
+      --line: #222;
+      --light-line: #9da3aa;
+      --paper: #fff;
+      --screen-bg: #e9edf1;
+      --accent: #174f73;
+      --accent-dark: #103a56;
+      --danger: #9f2424;
+      --danger-bg: #fff5f5;
+      --success: #24623f;
+      --tip-bg: #fffceb;
+      --tip-line: #9a8b43;
+      font-family: Arial, Helvetica, sans-serif;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--screen-bg);
+      line-height: 1.28;
+    }
+    button, input, textarea { font: inherit; }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.98);
+      border-bottom: 1px solid #bcc3ca;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { margin: 0; font-size: 1.08rem; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn {
+      border: 1px solid #8d969f;
+      background: #fff;
+      color: #111;
+      border-radius: 5px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+    .btn:hover { background: #f2f4f5; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-dark); }
+    .btn.danger { color: var(--danger); }
+
+    .workspace {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+    .sidebar { position: sticky; top: 84px; align-self: start; }
+    .practice-note,
+    .validation-note {
+      background: #fff;
+      border: 1px solid #aeb5bc;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: .8rem;
+    }
+    .practice-note strong,
+    .validation-note strong { display: block; margin-bottom: 3px; }
+    .nav-card { background: #fff; border: 1px solid #aeb5bc; padding: 5px; }
+    .nav-card button {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #d6dade;
+      background: #fff;
+      color: #111;
+      text-align: left;
+      padding: 10px 9px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .nav-card button:last-child { border-bottom: 0; }
+    .nav-card button:hover { background: #f1f3f4; }
+    .nav-card button.active { background: #e3edf3; border-left: 5px solid var(--accent); padding-left: 7px; }
+
+    .page-stack { min-width: 0; }
+    .screen-only-tip {
+      max-width: 8.5in;
+      margin: 0 auto 8px;
+      text-align: right;
+      font-size: .78rem;
+      color: #49525b;
+    }
+
+    .validation-banner {
+      display: none;
+      max-width: 8.5in;
+      margin: 0 auto 12px;
+      padding: 10px 12px;
+      border: 2px solid var(--danger);
+      background: var(--danger-bg);
+      color: #651818;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .validation-banner.show { display: block; }
+
+    .form-page {
+      display: none;
+      width: 100%;
+      max-width: 8.5in;
+      margin: 0 auto 22px;
+      background: var(--paper);
+      border: 1px solid #777;
+      box-shadow: 0 10px 28px rgba(0,0,0,.12);
+      padding: .38in .42in;
+    }
+    .form-page.active { display: block; }
+
+    .form-masthead {
+      display: grid;
+      grid-template-columns: 120px 1fr 135px;
+      align-items: stretch;
+      border-top: 3px solid #111;
+      border-bottom: 2px solid #111;
+      margin-bottom: 0;
+    }
+    .form-code,
+    .form-heading,
+    .form-stamp { padding: 8px 9px; }
+    .form-code { border-right: 1px solid #111; }
+    .form-code .small { display: block; font-size: .7rem; }
+    .form-code strong { display: block; font-size: 2rem; line-height: .95; letter-spacing: -.05em; }
+    .form-heading { text-align: center; align-self: center; }
+    .form-heading h2 { margin: 0; font-size: 1.12rem; line-height: 1.05; }
+    .form-heading p { margin: 4px 0 0; font-size: .72rem; font-weight: 700; }
+    .form-stamp {
+      border-left: 1px solid #111;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+    .form-stamp strong { font-size: .82rem; letter-spacing: .04em; }
+    .form-stamp span { font-size: .62rem; }
+
+    .section {
+      margin: 0;
+      border-bottom: 1px solid #111;
+      padding: 9px 0;
+      break-inside: avoid;
+    }
+    .section-heading {
+      margin: 0 0 7px;
+      font-size: .88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section p { margin: 4px 0 8px; font-size: .78rem; }
+
+    /* W-4 inspired left-side step treatment */
+    #w4 > .section:not(.worksheet-section) {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      padding: 0;
+    }
+    #w4 > .section:not(.worksheet-section) > .section-heading {
+      grid-column: 1;
+      grid-row: 1 / span 20;
+      margin: 0;
+      padding: 9px 8px;
+      border-right: 1px solid #111;
+      align-items: flex-start;
+      align-content: flex-start;
+      background: #f5f5f5;
+    }
+    #w4 > .section:not(.worksheet-section) > *:not(.section-heading) {
+      grid-column: 2;
+      margin-left: 9px;
+      margin-right: 0;
+    }
+    #w4 > .section:not(.worksheet-section) > .field-grid,
+    #w4 > .section:not(.worksheet-section) > .choice-fieldset,
+    #w4 > .section:not(.worksheet-section) > .line-table,
+    #w4 > .section:not(.worksheet-section) > .signature-row {
+      margin-top: 8px;
+      margin-bottom: 8px;
+      width: calc(100% - 9px);
+    }
+
+    /* I-9 and G-4 inspired boxed section headers */
+    #i9 .section-heading,
+    #g4 .section-heading,
+    #background .section-heading,
+    .worksheet-section .section-heading {
+      padding: 5px 7px;
+      border: 1px solid #111;
+      background: #ededed;
+      margin-bottom: 8px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .field { grid-column: span 12; min-width: 0; }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-9 { grid-column: span 9; }
+
+    label, .field-label {
+      display: block;
+      margin: 0;
+      font-size: .68rem;
+      font-weight: 800;
+      color: #111;
+    }
+    .field-box {
+      border: 1px solid #111;
+      padding: 4px 5px 5px;
+      min-height: 48px;
+      background: #fff;
+    }
+    .field-box label { margin-bottom: 2px; }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      min-height: 30px;
+      border: 0;
+      border-bottom: 1px solid #555;
+      border-radius: 0;
+      padding: 4px 3px;
+      background: #fff;
+      color: #111;
+      outline: none;
+    }
+    textarea { min-height: 62px; resize: vertical; border: 1px solid #555; padding: 6px; }
+    input:focus, textarea:focus { outline: 2px solid #4d7e9e; outline-offset: 1px; }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] {
+      outline: 2px solid var(--danger);
+      background: var(--danger-bg);
+    }
+    .field-error {
+      margin-top: 3px;
+      color: var(--danger);
+      font-size: .66rem;
+      font-weight: 700;
+    }
+    .format-hint { margin-top: 2px; color: #60666c; font-size: .62rem; }
+
+    .choice-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .choice-legend {
+      margin: 4px 0 8px;
+      padding: 0;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 10px;
+      margin: 5px 0;
+    }
+    .choice-grid.one-col { grid-template-columns: 1fr; }
+    .choice {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      padding: 3px 2px;
+      cursor: pointer;
+      min-height: 26px;
+    }
+    .choice input[type="radio"] { margin: 2px 0 0; accent-color: #111; }
+    .choice span { font-size: .76rem; }
+    .choice input[aria-invalid="true"] { outline: 2px solid var(--danger); outline-offset: 2px; border-radius: 50%; }
+
+    /* Required-field indicators: driven by the `required` attribute, so a field
+       marked required only stays marked while it's actually required (see the
+       conditional I-9 / background-check fields toggled in JS). */
+    .required-mark { color: var(--danger); font-weight: 800; }
+    .field-box:has(> input:required) > label::after,
+    .field-box:has(> textarea:required) > label::after,
+    .signature-field:has(input:required) > label::after {
+      content: " *";
+      color: var(--danger);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .choice-fieldset:has(input:required) > .choice-legend::after {
+      content: " *";
+      color: var(--danger);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .inline-field { min-height: 24px; padding: 1px 3px; display: inline-block; }
+    .inline-field-narrow { width: 80px; }
+    .inline-field-wide { width: 190px; }
+
+    .line-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: .72rem;
+    }
+    .line-table th, .line-table td {
+      border: 1px solid #111;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+    .line-table th { background: #ededed; text-align: left; font-size: .68rem; }
+    .line-no { width: 40px; text-align: center; font-weight: 800; }
+    .entry-cell { width: 150px; }
+    .line-table input { min-height: 26px; }
+
+    .money-wrap { display: grid; grid-template-columns: 16px 1fr; align-items: end; }
+    .money-wrap .prefix { font-weight: 800; padding-bottom: 5px; }
+
+    .signature-row {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 175px;
+      gap: 12px;
+      align-items: end;
+      margin-top: 6px;
+    }
+    .signature-field { min-width: 0; }
+    .signature-control { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: end; }
+    .signature-input {
+      font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", "URW Chancery L", cursive;
+      font-size: 1.18rem;
+      font-weight: 500;
+      letter-spacing: .01em;
+      padding-bottom: 2px;
+    }
+    .signature-input.signed { color: #153a63; }
+    .sign-btn {
+      border: 1px solid #777;
+      background: #f3f4f4;
+      color: #111;
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: .68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sign-btn:hover { background: #e7e9ea; }
+    .sig-status { min-height: 14px; margin-top: 2px; font-size: .62rem; color: var(--success); font-weight: 700; }
+
+    .employer-box {
+      border: 1px solid #111;
+      background: #f4f4f4;
+      padding: 9px;
+      font-size: .75rem;
+    }
+    .employer-box ol { margin: 5px 0 0 18px; padding: 0; }
+    .employer-box li { margin: 3px 0; }
+
+    .footer-note {
+      padding-top: 7px;
+      font-size: .62rem;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-note strong { letter-spacing: .03em; }
+
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      border: 1px solid #555;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      font: 800 12px/1 Arial, sans-serif;
+      cursor: help;
+      padding: 0;
+    }
+    .help-btn:hover, .help-btn:focus { background: #111; color: #fff; outline: none; }
+    .help-popover {
+      position: fixed;
+      z-index: 1000;
+      display: none;
+      max-width: 310px;
+      padding: 10px 11px;
+      border: 1px solid var(--tip-line);
+      background: var(--tip-bg);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      color: #2b2a20;
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+    .help-popover.show { display: block; }
+    .help-popover strong { display: block; margin-bottom: 4px; }
+
+    .worksheet-section { margin-top: 10px; }
+    .worksheet-callout {
+      border: 1px solid #111;
+      padding: 6px 8px;
+      margin-bottom: 7px;
+      font-size: .7rem;
+      background: #f7f7f7;
+    }
+
+    @media (max-width: 820px) {
+      .app-header { position: static; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .toolbar { justify-content: flex-start; }
+      .workspace { grid-template-columns: 1fr; padding: 12px; }
+      .sidebar { position: static; }
+      .nav-card { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .nav-card button { border: 1px solid #d6dade; }
+      .form-page { padding: 18px 14px; }
+      .form-masthead { grid-template-columns: 92px 1fr 94px; }
+      .form-code strong { font-size: 1.5rem; }
+      #w4 > .section:not(.worksheet-section) { grid-template-columns: 92px minmax(0,1fr); }
+      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-9 { grid-column: span 12; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .signature-row { grid-template-columns: 1fr; }
+      .signature-control { grid-template-columns: 1fr; }
+      .entry-cell { width: 118px; }
+    }
+
+    @page { size: Letter; margin: .38in; }
+    @media print {
+      html, body { background: #fff !important; }
+      .app-header, .sidebar, .screen-only-tip, .validation-banner, .help-btn, .help-popover, .sign-btn, .sig-status, .format-hint, .field-error { display: none !important; }
+      .workspace { display: block; max-width: none; padding: 0; margin: 0; }
+      .page-stack { width: 100%; }
+      .form-page, .form-page.active {
+        display: block;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .form-page:last-child { page-break-after: auto; break-after: auto; }
+      #w4 .worksheet-section { break-before: page; page-break-before: always; padding-top: 0; }
+      .form-masthead { break-inside: avoid; }
+      .section { break-inside: avoid; }
+      .section-heading, .line-table th, .employer-box, .worksheet-callout {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, textarea { color: #000 !important; background: #fff !important; }
+      input[aria-invalid="true"], textarea[aria-invalid="true"] { outline: 0 !important; }
+      .signature-input.signed { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Practice Employment Forms</h1>
+      <p>W-4 · I-9 · G-4 · Background Check</p>
+    </div>
+    <div class="toolbar" aria-label="Form actions">
+      <button class="btn" type="button" id="saveProgressBtn">Save Progress</button>
+      <button class="btn" type="button" id="loadProgressBtn">Load Progress</button>
+      <input id="progressFile" type="file" accept=".json,application/json" hidden>
+      <button class="btn primary" type="button" id="printAllBtn">Download PDF</button>
+      <button class="btn danger" type="button" id="clearBtn">Clear entries</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <aside class="sidebar">
+    <div class="practice-note">
+      <strong>Practice data only</strong>
+      Use fictional information for class practice. Entries stay in this browser tab unless you download a progress file or PDF.
+    </div>
+    <div class="validation-note">
+      <strong>Built-in format checks</strong>
+      Fields marked <span class="required-mark" aria-hidden="true">*</span> must be filled in before downloading the PDF. Dates use date fields, number fields reject text, and addresses are checked for a plausible U.S. address format. Address checks do not verify a real residence or postal record.
+    </div>
+    <nav class="nav-card" aria-label="Choose a form">
+      <button type="button" class="nav-btn active" data-target="w4">W-4</button>
+      <button type="button" class="nav-btn" data-target="i9">I-9</button>
+      <button type="button" class="nav-btn" data-target="g4">G-4</button>
+      <button type="button" class="nav-btn" data-target="background">Background Check</button>
+    </nav>
+  </aside>
+
+  <section class="page-stack">
+    <div class="screen-only-tip">To continue on another device: Save Progress, put the .json file in OneDrive, then use Load Progress here. Save again before leaving.</div>
+    <div class="screen-only-tip" id="fileStatus" role="status" aria-live="polite" hidden></div>
+    <div class="screen-only-tip">Use the ? buttons for student tips. When finished, choose “Download PDF.”</div>
+    <div class="validation-banner" id="validationBanner" role="alert" aria-live="assertive"></div>
+
+    <!-- W-4 -->
+    <article class="form-page active" id="w4" aria-labelledby="w4-title">
+      <div class="form-masthead">
+        <div class="form-code"><span class="small">Practice Form</span><strong>W-4</strong></div>
+        <div class="form-heading"><h2 id="w4-title">Simplified W-4 Form</h2><p>Classroom practice replica</p></div>
+        <div class="form-stamp"><strong>NOT OFFICIAL</strong><span>DO NOT SUBMIT</span></div>
+      </div>
+
+      <section class="section">
+        <h3 class="section-heading">Step 1: Personal Information <button class="help-btn" type="button" data-tip-title="Personal information" data-tip="Use the fictional identity from your class scenario. For the street address, include a street number and street name. Enter city, two-letter state abbreviation, and ZIP code in the next box." aria-label="Help for W-4 personal information">?</button></h3>
+        <div class="field-grid">
+          <div class="field field-box"><label for="w4-name">Name</label><input id="w4-name" type="text" autocomplete="off" required></div>
+          <div class="field field-box"><label for="w4-address">Address</label><input id="w4-address" class="validate-address" type="text" placeholder="123 Main St" autocomplete="off" required><div class="format-hint">Example: 123 Main St</div></div>
+          <div class="field field-box"><label for="w4-city">City, State, ZIP Code</label><input id="w4-city" class="validate-city-state-zip" type="text" placeholder="Atlanta, GA 30301" autocomplete="off" required><div class="format-hint">Example: Atlanta, GA 30301</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 2: Filing Status <button class="help-btn" type="button" data-tip-title="Filing status" data-tip="Choose only one status, using the information in the practice scenario. This simplified classroom form gives you the choices shown here." aria-label="Help for W-4 filing status">?</button></h3>
+        <fieldset class="choice-fieldset">
+          <legend class="choice-legend">Check one:</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="w4-status" value="Single" required><span>Single</span></label>
+            <label class="choice"><input type="radio" name="w4-status" value="Married" required><span>Married</span></label>
+          </div>
+          <div class="field-error group-error" data-group-error="w4-status" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 3: Claim Dependents <button class="help-btn" type="button" data-tip-title="Dependents" data-tip="Use the dependent information in your class scenario. Multiply first, then enter the dollar amount. The last line is the total of the amounts above plus any other credits provided in the scenario." aria-label="Help for W-4 dependents">?</button></h3>
+        <p>If your total income will be $200,000 or less ($400,000 or less if married filing jointly):</p>
+        <table class="line-table">
+          <thead><tr><th>Description</th><th class="entry-cell">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Multiply the number of qualifying children under age 17 by $2,000</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Qualifying children amount"></div></td></tr>
+            <tr><td>Multiply the number of other dependents by $500</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Other dependents amount"></div></td></tr>
+            <tr><td>Add the amounts above for qualifying children and other dependents. You may add to this the amount of any other credits. Enter the total here:</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Dependent credits total"></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 4: Other Adjustments (Optional) <button class="help-btn" type="button" data-tip-title="Optional adjustments" data-tip="Only enter an amount if the practice scenario gives you one. If the scenario does not mention other income, deductions, or extra withholding, these boxes may stay blank." aria-label="Help for W-4 other adjustments">?</button></h3>
+        <div class="field-grid">
+          <div class="field span-4 field-box"><label for="w4-other-income">Other income (not from jobs)</label><div class="money-wrap"><span class="prefix">$</span><input id="w4-other-income" type="number" step="0.01" inputmode="decimal"></div></div>
+          <div class="field span-4 field-box"><label for="w4-deductions">Deductions</label><div class="money-wrap"><span class="prefix">$</span><input id="w4-deductions" type="number" step="0.01" inputmode="decimal"></div></div>
+          <div class="field span-4 field-box"><label for="w4-extra">Extra withholding</label><div class="money-wrap"><span class="prefix">$</span><input id="w4-extra" type="number" step="0.01" inputmode="decimal"></div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 5: Sign Here <button class="help-btn" type="button" data-tip-title="Click to sign" data-tip="Enter the name above first, then choose Click to sign. The app adopts that name in a script-style signature and fills today’s date, similar to an electronic-signature workflow. This is only a classroom simulation." aria-label="Help for W-4 signature">?</button></h3>
+        <div class="signature-row">
+          <div class="signature-field"><label for="w4-signature">Signature</label><div class="signature-control"><input id="w4-signature" class="signature-input" type="text" readonly autocomplete="off" required><button class="sign-btn" type="button" data-signature="w4-signature" data-date="w4-date" data-name-source="w4-name">Click to sign</button></div><div class="sig-status" data-status-for="w4-signature"></div></div>
+          <div class="field-box"><label for="w4-date">Date</label><input id="w4-date" type="date" class="sign-date-field" required></div>
+        </div>
+      </section>
+
+      <section class="section worksheet-section">
+        <h3 class="section-heading">Step 4(b)—Deductions Worksheet <button class="help-btn" type="button" data-tip-title="Deductions worksheet" data-tip="Work from the top down. Line 3 compares Lines 1 and 2. Line 5 adds Lines 3 and 4. If your teacher gives you a practice scenario, use those figures rather than real financial information." aria-label="Help for W-4 deductions worksheet">?</button></h3>
+        <div class="worksheet-callout"><strong>(Keep for your records.)</strong> Use fictional classroom numbers only.</div>
+        <table class="line-table">
+          <thead><tr><th class="line-no">Line</th><th>Worksheet instruction</th><th class="entry-cell">Amount</th></tr></thead>
+          <tbody>
+            <tr><td class="line-no">1</td><td>Enter an estimate of your 2024 itemized deductions (from Schedule A (Form 1040)). Such deductions may include qualifying home mortgage interest, charitable contributions, state and local taxes (up to $10,000), and medical expenses in excess of 7.5% of your income.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="W-4 worksheet line 1"></div></td></tr>
+            <tr><td class="line-no">2</td><td>Enter: $29,200 if you’re married filing jointly or a qualifying surviving spouse; $21,900 if you’re head of household; $14,600 if you’re single or married filing separately.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="W-4 worksheet line 2"></div></td></tr>
+            <tr><td class="line-no">3</td><td>If line 1 is greater than line 2, subtract line 2 from line 1 and enter the result here. If line 2 is greater than line 1, enter “-0-”.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="W-4 worksheet line 3"></div></td></tr>
+            <tr><td class="line-no">4</td><td>Enter an estimate of your student loan interest, deductible IRA contributions, and certain other adjustments (from Part II of Schedule 1 (Form 1040)). See Pub. 505 for more information.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="W-4 worksheet line 4"></div></td></tr>
+            <tr><td class="line-no">5</td><td>Add lines 3 and 4. Enter the result here and in Step 4(b) of Form W-4.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="W-4 worksheet line 5"></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="footer-note"><strong>CLASSROOM PRACTICE — NOT AN OFFICIAL GOVERNMENT FORM</strong><span>Simplified W-4</span></div>
+    </article>
+
+    <!-- I-9 -->
+    <article class="form-page" id="i9" aria-labelledby="i9-title">
+      <div class="form-masthead">
+        <div class="form-code"><span class="small">Practice Form</span><strong>I-9</strong></div>
+        <div class="form-heading"><h2 id="i9-title">Simplified I-9 Form</h2><p>Classroom practice replica</p></div>
+        <div class="form-stamp"><strong>NOT OFFICIAL</strong><span>DO NOT SUBMIT</span></div>
+      </div>
+
+      <section class="section">
+        <h3 class="section-heading">Section 1: Employee Information and Attestation <button class="help-btn" type="button" data-tip-title="Employee information" data-tip="Use the fictional employee identity assigned in your scenario. The date of birth uses a real date picker so an impossible date cannot be entered as ordinary text." aria-label="Help for I-9 employee information">?</button></h3>
+        <div class="field-grid">
+          <div class="field field-box"><label for="i9-name">Name (Last, First, Middle Initial)</label><input id="i9-name" type="text" autocomplete="off" required></div>
+          <div class="field field-box"><label for="i9-address">Address (Street Number and Name)</label><input id="i9-address" class="validate-address" type="text" placeholder="123 Main St" autocomplete="off" required><div class="format-hint">Example: 123 Main St</div></div>
+          <div class="field span-8 field-box"><label for="i9-city">City, State, ZIP Code</label><input id="i9-city" class="validate-city-state-zip" type="text" placeholder="Atlanta, GA 30301" autocomplete="off" required><div class="format-hint">Example: Atlanta, GA 30301</div></div>
+          <div class="field span-4 field-box"><label for="i9-dob">Date of Birth</label><input id="i9-dob" type="date" class="dob-field" required></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Citizenship Status <button class="help-btn" type="button" data-tip-title="Citizenship status" data-tip="Check only one option, based on the practice scenario. If you choose Lawful Permanent Resident, complete the Alien Number line. If you choose Alien Authorized to Work, complete the expiration date and Alien/Admission Number fields when your scenario provides them." aria-label="Help for I-9 citizenship status">?</button></h3>
+        <fieldset class="choice-fieldset">
+          <legend class="choice-legend">Check one:</legend>
+          <div class="choice-grid one-col">
+            <label class="choice"><input type="radio" name="i9-citizenship" value="U.S. Citizen" required><span>U.S. Citizen</span></label>
+            <label class="choice"><input type="radio" name="i9-citizenship" value="Noncitizen National" required><span>Noncitizen National</span></label>
+            <label class="choice"><input type="radio" name="i9-citizenship" value="Lawful Permanent Resident" required><span>Lawful Permanent Resident</span></label>
+            <div class="field-grid" style="margin-left:26px;">
+              <div class="field span-8 field-box"><label for="i9-alien-number-lpr">Alien Number</label><input id="i9-alien-number-lpr" type="text" autocomplete="off" data-required-when-group="i9-citizenship" data-required-when-value="Lawful Permanent Resident"></div>
+            </div>
+            <label class="choice"><input type="radio" name="i9-citizenship" value="Alien Authorized to Work" required><span>Alien Authorized to Work</span></label>
+            <div class="field-grid" style="margin-left:26px;">
+              <div class="field span-6 field-box"><label for="i9-expiration">Expiration Date</label><input id="i9-expiration" type="date" class="expiration-field" data-required-when-group="i9-citizenship" data-required-when-value="Alien Authorized to Work"></div>
+              <div class="field span-6 field-box"><label for="i9-alien-admission">Alien Number or Admission Number</label><input id="i9-alien-admission" type="text" autocomplete="off" data-required-when-group="i9-citizenship" data-required-when-value="Alien Authorized to Work"></div>
+            </div>
+          </div>
+          <div class="field-error group-error" data-group-error="i9-citizenship" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="section">
+        <div class="signature-row">
+          <div class="signature-field"><label for="i9-signature">Signature</label><div class="signature-control"><input id="i9-signature" class="signature-input" type="text" readonly autocomplete="off" required><button class="sign-btn" type="button" data-signature="i9-signature" data-date="i9-date" data-name-source="i9-name">Click to sign</button></div><div class="sig-status" data-status-for="i9-signature"></div></div>
+          <div class="field-box"><label for="i9-date">Date</label><input id="i9-date" type="date" class="sign-date-field" required></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Section 2: Employer Review and Verification <button class="help-btn" type="button" data-tip-title="Employer section" data-tip="This section is for the employer in a real I-9 process. For class practice, leave it blank unless your teacher assigns an employer-review role or gives specific information to enter." aria-label="Help for I-9 employer section">?</button></h3>
+        <div class="employer-box"><strong>Employer section</strong><ol><li>Document Verification</li><li>Employer Information</li><li>Signature and Date</li></ol></div>
+      </section>
+      <div class="footer-note"><strong>CLASSROOM PRACTICE — NOT AN OFFICIAL GOVERNMENT FORM</strong><span>Simplified I-9</span></div>
+    </article>
+
+    <!-- G-4 -->
+    <article class="form-page" id="g4" aria-labelledby="g4-title">
+      <div class="form-masthead">
+        <div class="form-code"><span class="small">Practice Form</span><strong>G-4</strong></div>
+        <div class="form-heading"><h2 id="g4-title">Simplified G-4 Form</h2><p>Classroom practice replica</p></div>
+        <div class="form-stamp"><strong>NOT OFFICIAL</strong><span>DO NOT SUBMIT</span></div>
+      </div>
+
+      <section class="section">
+        <h3 class="section-heading">Step 1: Personal Information <button class="help-btn" type="button" data-tip-title="Personal information" data-tip="Use fictional information from your class scenario. The address checker looks for a street number and street name, while the city/state/ZIP checker expects a two-letter state abbreviation and five-digit ZIP code." aria-label="Help for G-4 personal information">?</button></h3>
+        <div class="field-grid">
+          <div class="field field-box"><label for="g4-name">Name (Last, First, Middle Initial)</label><input id="g4-name" type="text" autocomplete="off" required></div>
+          <div class="field field-box"><label for="g4-address">Address (Street Number and Name)</label><input id="g4-address" class="validate-address" type="text" placeholder="123 Main St" autocomplete="off" required><div class="format-hint">Example: 123 Main St</div></div>
+          <div class="field span-8 field-box"><label for="g4-city">City, State, ZIP Code</label><input id="g4-city" class="validate-city-state-zip" type="text" placeholder="Atlanta, GA 30301" autocomplete="off" required><div class="format-hint">Example: Atlanta, GA 30301</div></div>
+          <div class="field span-4 field-box"><label for="g4-dob">Date of Birth</label><input id="g4-dob" type="date" class="dob-field" required></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 2: Filing Status <button class="help-btn" type="button" data-tip-title="Filing status" data-tip="Choose only one filing status from the options in this simplified practice form. Use the status assigned in your class scenario." aria-label="Help for G-4 filing status">?</button></h3>
+        <fieldset class="choice-fieldset">
+          <legend class="choice-legend">Check one:</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="g4-status" value="Single" required><span>Single</span></label>
+            <label class="choice"><input type="radio" name="g4-status" value="Married Filing Jointly" required><span>Married Filing Jointly</span></label>
+            <label class="choice"><input type="radio" name="g4-status" value="Married Filing Separately" required><span>Married Filing Separately</span></label>
+            <label class="choice"><input type="radio" name="g4-status" value="Head of Household" required><span>Head of Household</span></label>
+          </div>
+          <div class="field-error group-error" data-group-error="g4-status" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 3: Allowances <button class="help-btn" type="button" data-tip-title="Dependent allowances" data-tip="Enter the number of dependent allowances given by your practice scenario. This box accepts whole numbers only." aria-label="Help for G-4 allowances">?</button></h3>
+        <div class="field-grid"><div class="field span-6 field-box"><label for="g4-dependent-allowances">Dependent Allowances</label><input id="g4-dependent-allowances" type="number" step="1" min="0" inputmode="numeric"></div></div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 4: Additional Amount to Withhold (Optional) <button class="help-btn" type="button" data-tip-title="G-4 worksheet" data-tip="Complete the lines in order using the figures in your class scenario. Line C is A minus B; Line E adds C and D; Line G is E minus F; Line H divides Line G by $4000, following the wording in this classroom worksheet." aria-label="Help for G-4 worksheet">?</button></h3>
+        <table class="line-table">
+          <thead><tr><th class="line-no">Line</th><th>Description</th><th class="entry-cell">Amount</th></tr></thead>
+          <tbody>
+            <tr><td class="line-no">A</td><td>Federal Estimated Itemized Deductions (If Itemizing Deductions)</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line A"></div></td></tr>
+            <tr><td class="line-no">B</td><td>Georgia Standard Deduction:<br>– Single/Head of Household<br>– Married Filing Joint<br>– Married Filing Separate</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line B"></div></td></tr>
+            <tr><td class="line-no">C</td><td>Subtract Line B from Line A</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line C"></div></td></tr>
+            <tr><td class="line-no">D</td><td>Allowable Georgia Adjustments to Federal Adjusted Gross Income</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line D"></div></td></tr>
+            <tr><td class="line-no">E</td><td>Add the Amounts on Lines C and D</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line E"></div></td></tr>
+            <tr><td class="line-no">F</td><td>Estimate of Taxable Income not Subject to Withholding</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line F"></div></td></tr>
+            <tr><td class="line-no">G</td><td>Subtract Line F from Line E</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line G"></div></td></tr>
+            <tr><td class="line-no">H</td><td>Divide the Amount on Line G by $4000. Enter total here and on Line 5 above.</td><td><div class="money-wrap"><span class="prefix">$</span><input type="number" step="0.01" inputmode="decimal" aria-label="G-4 line H"></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Step 6: Signature <button class="help-btn" type="button" data-tip-title="Click to sign" data-tip="Choose Click to sign to adopt the name from Step 1 as a script-style practice signature. The date fills automatically from the device’s current date." aria-label="Help for G-4 signature">?</button></h3>
+        <div class="signature-row">
+          <div class="signature-field"><label for="g4-signature">Signature</label><div class="signature-control"><input id="g4-signature" class="signature-input" type="text" readonly autocomplete="off" required><button class="sign-btn" type="button" data-signature="g4-signature" data-date="g4-date" data-name-source="g4-name">Click to sign</button></div><div class="sig-status" data-status-for="g4-signature"></div></div>
+          <div class="field-box"><label for="g4-date">Date</label><input id="g4-date" type="date" class="sign-date-field" required></div>
+        </div>
+      </section>
+      <div class="footer-note"><strong>CLASSROOM PRACTICE — NOT AN OFFICIAL GOVERNMENT FORM</strong><span>Simplified G-4</span></div>
+    </article>
+
+    <!-- Background Check -->
+    <article class="form-page" id="background" aria-labelledby="background-title">
+      <div class="form-masthead">
+        <div class="form-code"><span class="small">Practice</span><strong>AUTH</strong></div>
+        <div class="form-heading"><h2 id="background-title">Simplified Background Check Form</h2><p>Classroom practice authorization</p></div>
+        <div class="form-stamp"><strong>NOT OFFICIAL</strong><span>DO NOT SUBMIT</span></div>
+      </div>
+
+      <section class="section"><p>I hereby authorize Sequoyah High School to conduct an inquiry for the purpose listed below and receive any Georgia and/or national criminal history record information as authorized by state and federal law.</p></section>
+
+      <section class="section">
+        <h3 class="section-heading">Personal Information <button class="help-btn" type="button" data-tip-title="Practice identity" data-tip="Use fictional information provided for the assignment. Do not use your real home address or other personal details for this classroom exercise unless your teacher specifically directs otherwise. Sex and Race are optional on this practice form — fill them in only if the fictional scenario specifies a value, and leave them blank otherwise." aria-label="Help for background check personal information">?</button></h3>
+        <div class="field-grid">
+          <div class="field field-box"><label for="bg-name">Full Name</label><input id="bg-name" type="text" autocomplete="off" required></div>
+          <div class="field field-box"><label for="bg-address">Address</label><input id="bg-address" class="validate-address-full" type="text" placeholder="123 Main St, Atlanta, GA 30301" autocomplete="off" required><div class="format-hint">Example: 123 Main St, Atlanta, GA 30301</div></div>
+          <div class="field span-4 field-box"><label for="bg-sex">Sex</label><input id="bg-sex" type="text" autocomplete="off"><div class="format-hint">Optional — scenario data only</div></div>
+          <div class="field span-4 field-box"><label for="bg-race">Race</label><input id="bg-race" type="text" autocomplete="off"><div class="format-hint">Optional — scenario data only</div></div>
+          <div class="field span-4 field-box"><label for="bg-dob">Date of Birth</label><input id="bg-dob" type="date" class="dob-field" required></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Other Aliases <button class="help-btn" type="button" data-tip-title="Aliases" data-tip="An alias is another name a person has used or is known by. For this assignment, enter only aliases included in the fictional scenario. If none are provided, leave this blank." aria-label="Help for aliases">?</button></h3>
+        <label for="bg-aliases">List other names that you have been called or that you go by:</label>
+        <textarea id="bg-aliases" autocomplete="off"></textarea>
+      </section>
+
+      <section class="section">
+        <h3 class="section-heading">Authorization Selection <button class="help-btn" type="button" data-tip-title="Choose one authorization" data-tip="Select only one option. The first option uses a specific number of days. The second gives consent for periodic checks during employment. Use whichever option your practice scenario specifies." aria-label="Help for authorization selection">?</button></h3>
+        <fieldset class="choice-fieldset">
+          <legend class="choice-legend">Please check ONLY one of the boxes listed below:</legend>
+          <div class="choice-grid one-col">
+            <label class="choice"><input type="radio" name="bg-auth" value="days" required><span>This authorization is valid for <input id="bg-auth-days" type="number" min="0" step="1" inputmode="numeric" class="inline-field inline-field-narrow" data-required-when-group="bg-auth" data-required-when-value="days" aria-label="Number of days authorization is valid"> days from date of signature.</span></label>
+            <label class="choice"><input type="radio" name="bg-auth" value="periodic" required><span>I, <input id="bg-auth-periodic-name" type="text" class="inline-field inline-field-wide" data-required-when-group="bg-auth" data-required-when-value="periodic" aria-label="Name for periodic background check consent">, give consent to the above-named entity to perform periodic criminal history background checks for the duration of my employment.</span></label>
+          </div>
+          <div class="field-error group-error" data-group-error="bg-auth" hidden></div>
+        </fieldset>
+      </section>
+
+      <section class="section">
+        <div class="signature-row">
+          <div class="signature-field"><label for="bg-signature">Signature</label><div class="signature-control"><input id="bg-signature" class="signature-input" type="text" readonly autocomplete="off" required><button class="sign-btn" type="button" data-signature="bg-signature" data-date="bg-date" data-name-source="bg-name">Click to sign</button></div><div class="sig-status" data-status-for="bg-signature"></div></div>
+          <div class="field-box"><label for="bg-date">Date</label><input id="bg-date" type="date" class="sign-date-field" required></div>
+        </div>
+      </section>
+      <div class="footer-note"><strong>CLASSROOM PRACTICE — NOT AN OFFICIAL AUTHORIZATION FORM</strong><span>Background Check</span></div>
+    </article>
+  </section>
+</main>
+
+<div class="help-popover" id="helpPopover" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const navButtons = [...document.querySelectorAll('.nav-btn')];
+  const pages = [...document.querySelectorAll('.form-page')];
+  const printAllBtn = document.getElementById('printAllBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const validationBanner = document.getElementById('validationBanner');
+  const helpPopover = document.getElementById('helpPopover');
+  let activeHelpButton = null;
+
+  const streetAddressPattern = /^(?:\d+[A-Za-z]?(?:[-\/]\d+)?\s+[A-Za-z0-9 .'-]{2,}(?:\s+(?:Apt|Apartment|Unit|Suite|Ste|#)\s*[A-Za-z0-9-]+)?|P\.?\s*O\.?\s*Box\s+\d+)$/i;
+  const cityStateZipPattern = /^[A-Za-z .'-]+,?\s+[A-Za-z]{2}\s+\d{5}(?:-\d{4})?$/;
+  const fullAddressPattern = /^(?:\d+[A-Za-z]?(?:[-\/]\d+)?\s+[^,]+,\s*[A-Za-z .'-]+,?\s+[A-Za-z]{2}\s+\d{5}(?:-\d{4})?|P\.?\s*O\.?\s*Box\s+\d+,.+)/i;
+
+  function localISODate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function formatDateForMessage(iso) {
+    if (!iso) return 'the allowed date';
+    const [year, month, day] = iso.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString();
+  }
+
+  function signatureNameFromSource(rawName) {
+    const name = rawName.trim();
+    if (!name.includes(',')) return name;
+    const parts = name.split(',');
+    const last = parts.shift().trim();
+    const rest = parts.join(' ').trim();
+    return `${rest} ${last}`.trim();
+  }
+
+  function showPage(id, smooth = true) {
+    pages.forEach(page => page.classList.toggle('active', page.id === id));
+    navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  navButtons.forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.target)));
+
+  // ---- Field-level validation (format + required) ----
+
+  function getErrorHost(input) {
+    return input.closest('.field-box, .signature-field, td, .choice') || input.parentElement;
+  }
+
+  function setFieldError(input, message) {
+    input.setCustomValidity(message || '');
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    const host = getErrorHost(input);
+    const key = input.id || 'field';
+    let error = host.querySelector(`.field-error[data-error-for="${key}"]`);
+    if (message) {
+      if (!error) {
+        error = document.createElement('div');
+        error.className = 'field-error';
+        error.dataset.errorFor = key;
+        host.appendChild(error);
+      }
+      error.textContent = message;
+    } else if (error) {
+      error.remove();
+    }
+  }
+
+  function validateField(input) {
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return true;
+
+    // IMPORTANT: clear any previous custom error before asking the browser
+    // about native validity. Otherwise a corrected field can stay invalid
+    // because validity.valid still includes the old customError state.
+    input.setCustomValidity('');
+
+    const value = input.value.trim();
+    let message = '';
+
+    if (!value) {
+      if (input.required) message = 'This field is required.';
+    } else if (input.classList.contains('validate-address') && !streetAddressPattern.test(value)) {
+      message = 'Enter a street address with a number and street name, such as 123 Main St.';
+    } else if (input.classList.contains('validate-city-state-zip') && !cityStateZipPattern.test(value)) {
+      message = 'Use City, ST 12345 format, such as Atlanta, GA 30301.';
+    } else if (input.classList.contains('validate-address-full') && !fullAddressPattern.test(value)) {
+      message = 'Enter a full address, such as 123 Main St, Atlanta, GA 30301.';
+    } else if (input.type === 'number') {
+      const n = input.valueAsNumber;
+      if (input.validity.badInput || Number.isNaN(n)) message = 'Enter numbers only.';
+      else if (input.validity.rangeUnderflow) message = `Enter a number of ${input.min} or greater.`;
+      else if (input.validity.rangeOverflow) message = `Enter a number of ${input.max} or less.`;
+      else if (input.step === '1' && !Number.isInteger(n)) message = 'Enter a whole number.';
+      else if (input.validity.stepMismatch) message = 'Enter a valid number for this field.';
+    } else if (input.type === 'date') {
+      if (input.validity.badInput || !input.valueAsDate) {
+        message = 'Choose a valid date.';
+      } else if (input.validity.rangeUnderflow) {
+        message = `Choose a date on or after ${formatDateForMessage(input.min)}.`;
+      } else if (input.validity.rangeOverflow) {
+        message = `Choose a date on or before ${formatDateForMessage(input.max)}.`;
+      }
+    }
+
+    setFieldError(input, message);
+    return !message;
+  }
+
+  // Text/number/date/textarea fields only — radio buttons are validated as
+  // groups below, so running the format pipeline on them is unnecessary work.
+  const validateInputs = [...document.querySelectorAll('input, textarea')]
+    .filter(el => el.closest('.form-page') && el.type !== 'radio' && el.type !== 'checkbox');
+  validateInputs.forEach(input => {
+    input.addEventListener('blur', () => validateField(input));
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true') validateField(input);
+    });
+    input.addEventListener('change', () => validateField(input));
+  });
+
+  // ---- Fields that are only required while a specific radio choice is
+  // selected (I-9 alien number/expiration, background-check authorization
+  // details) — kept in sync whenever any radio changes ----
+
+  const conditionalFields = [...document.querySelectorAll('[data-required-when-group]')];
+
+  function applyConditionalRequirements() {
+    conditionalFields.forEach(field => {
+      const groupName = field.dataset.requiredWhenGroup;
+      const expectedValue = field.dataset.requiredWhenValue;
+      const checked = document.querySelector(`input[name="${groupName}"]:checked`);
+      const shouldBeRequired = !!checked && checked.value === expectedValue;
+      field.toggleAttribute('required', shouldBeRequired);
+      if (!shouldBeRequired && !field.value.trim()) setFieldError(field, '');
+    });
+  }
+
+  // ---- Required radio-group validation ----
+
+  function setGroupError(name, message) {
+    const errorEl = document.querySelector(`[data-group-error="${name}"]`);
+    if (errorEl) {
+      errorEl.textContent = message || '';
+      errorEl.hidden = !message;
+    }
+    document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+      radio.setAttribute('aria-invalid', message ? 'true' : 'false');
+    });
+  }
+
+  function validateRadioGroup(name) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    setGroupError(name, checked ? '' : 'Select one option.');
+    return !!checked;
+  }
+
+  const requiredGroupNames = [...new Set(
+    [...document.querySelectorAll('input[type="radio"][required]')].map(radio => radio.name)
+  )];
+
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      applyConditionalRequirements();
+      if (requiredGroupNames.includes(radio.name)) validateRadioGroup(radio.name);
+    });
+  });
+
+  applyConditionalRequirements();
+
+  // ---- Date bounds: a date of birth can't fall in the future, work-authorization
+  // expiration can't fall in the past, and a signature can't be dated ahead of today ----
+
+  const today = localISODate();
+  document.querySelectorAll('.dob-field, .sign-date-field').forEach(field => { field.max = today; });
+  document.querySelectorAll('.expiration-field').forEach(field => { field.min = today; });
+
+  // ---- Full-form validation, run before PDF download ----
+
+  function validateAll() {
+    const invalidFields = validateInputs.filter(input => !validateField(input));
+    const invalidGroups = requiredGroupNames.filter(name => !validateRadioGroup(name));
+    const totalInvalid = invalidFields.length + invalidGroups.length;
+
+    if (!totalInvalid) {
+      validationBanner.classList.remove('show');
+      validationBanner.textContent = '';
+      return true;
+    }
+
+    validationBanner.textContent = `Please correct ${totalInvalid} ${totalInvalid === 1 ? 'issue' : 'issues'} before downloading the PDF. The first problem has been highlighted.`;
+    validationBanner.classList.add('show');
+
+    const candidates = [
+      ...invalidFields,
+      ...invalidGroups.map(name => document.querySelector(`input[name="${name}"]`))
+    ].filter(Boolean);
+    candidates.sort((a, b) =>
+      (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1
+    );
+
+    const first = candidates[0];
+    const page = first.closest('.form-page');
+    if (page) showPage(page.id, false);
+    setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 20);
+    first.focus({ preventScroll: true });
+    return false;
+  }
+
+  // ---- Click-to-sign ----
+
+  document.querySelectorAll('.sign-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const signature = document.getElementById(button.dataset.signature);
+      const dateField = document.getElementById(button.dataset.date);
+      const source = document.getElementById(button.dataset.nameSource);
+      let adoptedName = (source && signatureNameFromSource(source.value)) || '';
+
+      if (!adoptedName) {
+        adoptedName = window.prompt('Type the fictional name you want to adopt as the practice signature:', '') || '';
+      }
+      adoptedName = adoptedName.trim();
+      if (!adoptedName) return;
+
+      signature.value = adoptedName;
+      signature.classList.add('signed');
+      signature.dataset.signed = 'true';
+      setFieldError(signature, '');
+      if (!dateField.value) dateField.value = localISODate();
+      validateField(dateField);
+
+      const status = document.querySelector(`[data-status-for="${signature.id}"]`);
+      if (status) status.textContent = 'Practice signature adopted; date filled automatically.';
+    });
+  });
+
+  // ---- Help popovers ----
+
+  function closeHelp() {
+    helpPopover.classList.remove('show');
+    helpPopover.setAttribute('aria-hidden', 'true');
+    if (activeHelpButton) activeHelpButton.setAttribute('aria-expanded', 'false');
+    activeHelpButton = null;
+  }
+
+  function openHelp(button) {
+    if (activeHelpButton === button) {
+      closeHelp();
+      return;
+    }
+    closeHelp();
+    const title = button.dataset.tipTitle || 'Student tip';
+    const text = button.dataset.tip || '';
+    helpPopover.innerHTML = `<strong>${title}</strong>${text}`;
+    helpPopover.classList.add('show');
+    helpPopover.setAttribute('aria-hidden', 'false');
+    button.setAttribute('aria-expanded', 'true');
+    activeHelpButton = button;
+
+    const rect = button.getBoundingClientRect();
+    const width = Math.min(310, window.innerWidth - 24);
+    helpPopover.style.width = `${width}px`;
+    const popRect = helpPopover.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - popRect.width - 12));
+    let top = rect.bottom + 7;
+    if (top + popRect.height > window.innerHeight - 12) top = Math.max(12, rect.top - popRect.height - 7);
+    helpPopover.style.left = `${left}px`;
+    helpPopover.style.top = `${top}px`;
+  }
+
+  document.querySelectorAll('.help-btn').forEach(button => {
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      openHelp(button);
+    });
+  });
+  document.addEventListener('click', event => {
+    if (!helpPopover.contains(event.target) && !event.target.classList.contains('help-btn')) closeHelp();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeHelp();
+  });
+  window.addEventListener('resize', closeHelp);
+  window.addEventListener('scroll', closeHelp, { passive: true });
+
+  // Compact progress files include only field values, selections, and signatures.
+  const progressFields = [...document.querySelectorAll('.form-page input, .form-page textarea')];
+  const fieldKeys = progressFields.map((field, i) => field.id || `entry-${i}`);
+  const fileStatus = document.getElementById('fileStatus');
+  function reportFile(message) { fileStatus.hidden = false; fileStatus.textContent = message; }
+  function captureProgress() {
+    return {
+      activePage: (pages.find(page => page.classList.contains('active')) || pages[0]).id,
+      fields: Object.fromEntries(progressFields.map((field,i) => [fieldKeys[i],
+        field.type === 'radio' || field.type === 'checkbox' ? field.checked : field.value])),
+      signatures: progressFields.filter(field => field.dataset.signed === 'true').map(field => field.id)
+    };
+  }
+  function validateProgress(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data) ||
+        !pages.some(page => page.id === data.activePage) || !data.fields || typeof data.fields !== 'object' ||
+        Array.isArray(data.fields) || Object.keys(data.fields).length !== progressFields.length ||
+        !Array.isArray(data.signatures) || new Set(data.signatures).size !== data.signatures.length) throw Error('Invalid progress');
+    const radioCounts = {};
+    progressFields.forEach((field,i) => {
+      const value = data.fields[fieldKeys[i]];
+      const choice = field.type === 'radio' || field.type === 'checkbox';
+      if (choice ? typeof value !== 'boolean' : typeof value !== 'string' || value.length > 100000) throw Error('Invalid field');
+      if (field.type === 'radio' && value && (radioCounts[field.name] = (radioCounts[field.name] || 0) + 1) > 1) throw Error('Invalid selection');
+      if (!choice && ['date','number'].includes(field.type)) {
+        const probe = document.createElement('input'); probe.type = field.type; probe.value = value;
+        if (probe.value !== value) throw Error('Invalid value');
+      }
+    });
+    if (!data.signatures.every(id => progressFields.some(field => field.id === id && field.classList.contains('signature-input')) && data.fields[id])) throw Error('Invalid signature');
+    return data;
+  }
+  function clearErrors() {
+    progressFields.forEach(field => { field.setCustomValidity(''); field.setAttribute('aria-invalid','false'); });
+    document.querySelectorAll('.field-error[data-error-for]').forEach(el => el.remove());
+    document.querySelectorAll('.group-error').forEach(el => { el.textContent=''; el.hidden=true; });
+    validationBanner.classList.remove('show'); validationBanner.textContent='';
+  }
+  function restoreProgress(data) {
+    clearErrors();
+    progressFields.forEach((field,i) => {
+      if (field.type === 'radio' || field.type === 'checkbox') field.checked = data.fields[fieldKeys[i]];
+      else field.value = data.fields[fieldKeys[i]];
+      const signed = data.signatures.includes(field.id);
+      field.classList.toggle('signed',signed);
+      if (signed) field.dataset.signed='true'; else delete field.dataset.signed;
+    });
+    document.querySelectorAll('.sig-status').forEach(el => {
+      el.textContent = data.signatures.includes(el.dataset.statusFor) ? 'Practice signature restored.' : '';
+    });
+    applyConditionalRequirements(); closeHelp(); showPage(data.activePage,false);
+  }
+  function downloadFile(blob,filename) {
+    const url=URL.createObjectURL(blob), link=document.createElement('a');
+    link.href=url; link.download=filename; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),10000);
+  }
+  function filenameName() {
+    return (document.getElementById('w4-name').value || 'Student').replace(/[^A-Za-z0-9 _-]/g,'').trim() || 'Student';
+  }
+  document.getElementById('saveProgressBtn').addEventListener('click', () => {
+    try {
+      const data={activity:'practice-employment-forms',version:1,savedAt:new Date().toISOString(),progress:captureProgress()};
+      downloadFile(new Blob([JSON.stringify(data)],{type:'application/json'}),`Employment Forms - ${filenameName()} - Progress.json`);
+      reportFile('Progress file downloaded. Put it in OneDrive so you can open it on another device.');
+    } catch { reportFile('Progress could not be downloaded. Try Save Progress again.'); }
+  });
+  document.getElementById('loadProgressBtn').addEventListener('click', () => document.getElementById('progressFile').click());
+  document.getElementById('progressFile').addEventListener('change', async event => {
+    const file=event.target.files[0]; event.target.value=''; if (!file) return;
+    try {
+      if (file.size > 2000000) throw Error('File too large');
+      const data=JSON.parse(await file.text());
+      if (data.activity !== 'practice-employment-forms' || data.version !== 1) throw Error('Wrong activity');
+      const progress=validateProgress(data.progress);
+      if (progressFields.some(field => field.type === 'radio' || field.type === 'checkbox' ? field.checked : field.value) &&
+          !window.confirm('Load this file and replace the current entries? Save Progress first if you want to keep this work.')) {
+        reportFile('Load canceled. Your current work is unchanged.'); return;
+      }
+      restoreProgress(progress); reportFile('Progress loaded. Continue where you left off.');
+    } catch { reportFile('Choose a valid Employment Forms .json file from Save Progress. Your current work is unchanged.'); }
+  });
+
+  // Native text PDF export: no images, external scripts, or print dialog.
+  function pdfText(value) {
+    return String(value).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-')
+      .replace(/…/g,'...').replace(/·/g,' / ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e\n]/g,'?');
+  }
+  function pdfEscape(value) { return pdfText(value).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)'); }
+  function wrapText(value,limit) {
+    const words=pdfText(value).replace(/\s+/g,' ').trim().split(' '), lines=[]; let line='';
+    for (let word of words) {
+      if (line && line.length+word.length+1>limit) { lines.push(line); line=''; }
+      while (word.length>limit) { lines.push(word.slice(0,limit)); word=word.slice(limit); }
+      if (word) line+=(line?' ':'')+word;
+    }
+    if (line) lines.push(line); return lines;
+  }
+  function sectionPdfText(section) {
+    // Walk the current DOM so every optional entry and worksheet row is included.
+    function read(node) {
+      if (node.nodeType===3) return node.textContent.replace(/\s+/g,' ');
+      if (node.nodeType!==1) return '';
+      if (node.matches('button, .section-heading, .field-error, .format-hint, .sig-status')) return '';
+      if (node.matches('input, textarea')) {
+        if (node.type==='radio' || node.type==='checkbox') return node.checked?'[X] ':'[ ] ';
+        return ` [${node.value || 'blank'}] `;
+      }
+      if (node.tagName==='BR') return '\n';
+      const text=[...node.childNodes].map(read).join('');
+      if (node.tagName==='TD' || node.tagName==='TH') return text.trim()+' | ';
+      if (['DIV','P','TR','FIELDSET','LEGEND','LABEL','OL','LI'].includes(node.tagName)) return '\n'+text+'\n';
+      return text;
+    }
+    return read(section).split('\n').map(line=>line.replace(/\s+/g,' ').trim().replace(/\s*\|\s*$/,'')).filter(Boolean);
+  }
+  function makePdfBytes() {
+    const sheets=[]; let ops=[], y=744, formTitle='';
+    const finish=()=>{ if(ops.length) sheets.push(ops.join('\n')); ops=[]; y=744; };
+    const rawLine=(text,size=9,bold=false)=> {
+      ops.push(`BT /${bold?'F2':'F1'} ${size} Tf 1 0 0 1 48 ${y.toFixed(1)} Tm (${pdfEscape(text)}) Tj ET`); y-=size*1.45;
+    };
+    const start=continued=> {
+      rawLine(formTitle+(continued?' (continued)':''),14,true);
+      rawLine('CLASSROOM PRACTICE - NOT OFFICIAL - DO NOT SUBMIT TO AN AGENCY',8);
+      y-=10; ops.push(`0.75 G 48 ${y} m 564 ${y} l S 0 G`); y-=18;
+    };
+    const ensure=height=>{ if(y-height<50){finish();start(true);} };
+    const paragraph=(text,size=9,bold=false)=> {
+      const lines=wrapText(text,Math.floor(516/(size*0.6)));
+      const blockHeight=lines.length*size*1.45+4;
+      if(blockHeight<600) ensure(blockHeight);
+      for(const line of lines){ensure(size*1.45);rawLine(line,size,bold);} y-=4;
+    };
+    for (const page of pages) {
+      finish(); formTitle=page.querySelector('h2').textContent.trim(); start(false);
+      for (const section of page.querySelectorAll('section.section')) {
+        const heading=section.querySelector('.section-heading');
+        if(heading){
+          const copy=heading.cloneNode(true); copy.querySelectorAll('button').forEach(el=>el.remove());
+          ensure(55); paragraph(copy.textContent.trim(),11,true);
+        }
+        for(const line of sectionPdfText(section)) paragraph(line);
+        y-=6;
+      }
+    }
+    finish();
+    const objects=[]; objects[1]='<< /Type /Catalog /Pages 2 0 R >>';
+    objects[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>';
+    objects[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>'; const kids=[];
+    sheets.forEach((content,i)=>{
+      content+=`\nBT /F1 8 Tf 1 0 0 1 48 28 Tm (Employment Forms - Page ${i+1} of ${sheets.length}) Tj ET`;
+      const pn=5+i*2, cn=pn+1; kids.push(`${pn} 0 R`);
+      objects[pn]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cn} 0 R >>`;
+      objects[cn]=`<< /Length ${content.length} >>\nstream\n${content}\nendstream`;
+    });
+    objects[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${sheets.length} >>`;
+    let pdf='%PDF-1.4\n', offsets=[0];
+    for(let i=1;i<objects.length;i++){offsets[i]=pdf.length;pdf+=`${i} 0 obj\n${objects[i]}\nendobj\n`;}
+    const xref=pdf.length;pdf+=`xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+    for(let i=1;i<objects.length;i++)pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
+    pdf+=`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return new TextEncoder().encode(pdf);
+  }
+
+  // ---- Toolbar actions ----
+
+  printAllBtn.addEventListener('click', () => {
+    closeHelp();
+    if (!validateAll()) return;
+    try {
+      downloadFile(new Blob([makePdfBytes()],{type:'application/pdf'}),`Employment Forms - ${filenameName()}.pdf`);
+      reportFile('PDF downloaded. Upload that file to the Canvas assignment.');
+    } catch { reportFile('The PDF could not be downloaded. Save Progress, then try again.'); }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    const ok = window.confirm('Clear every entry and adopted signature on all four practice forms?');
+    if (!ok) return;
+    document.querySelectorAll('input').forEach(input => {
+      if (input.type === 'radio' || input.type === 'checkbox') input.checked = false;
+      else input.value = '';
+      input.setCustomValidity('');
+      input.setAttribute('aria-invalid', 'false');
+      input.classList.remove('signed');
+      delete input.dataset.signed;
+    });
+    document.querySelectorAll('textarea').forEach(area => {
+      area.value = '';
+      area.setCustomValidity('');
+      area.setAttribute('aria-invalid', 'false');
+    });
+    // Only remove dynamically-created field errors (they carry data-error-for);
+    // the static group-error slots for radio groups stay in the DOM and are
+    // just cleared/hidden below.
+    document.querySelectorAll('.field-error[data-error-for]').forEach(el => el.remove());
+    document.querySelectorAll('.group-error').forEach(el => { el.textContent = ''; el.hidden = true; });
+    document.querySelectorAll('.sig-status').forEach(el => el.textContent = '');
+    applyConditionalRequirements();
+    validationBanner.classList.remove('show');
+    validationBanner.textContent = '';
+    showPage('w4', false);
+    fileStatus.hidden=true; fileStatus.textContent='';
+  });
+})();
+</script>
+</body>
+</html>

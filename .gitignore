@@ -1,0 +1,9 @@
+# Student-generated form data
+*.pdf
+*Progress.json
+
+# Local and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
